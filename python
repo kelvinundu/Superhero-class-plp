@@ -1,0 +1,109 @@
+class Hero:
+    """
+    The Parent/Base Class for all heroes. 
+    Defines core attributes and universal methods.
+    """
+    
+    # Class-level attribute, shared by all heroes
+    alignment = "Good"
+
+    def __init__(self, name, alter_ego, powers, health=100):
+        """
+        Constructor (Initializer). Sets up the unique state of each Hero object.
+        """
+        self.name = name          # The hero's public name
+        self.alter_ego = alter_ego # The secret identity (e.g., Bruce Wayne)
+        self.powers = powers      # List of primary powers
+        self.health = health      # Current health (default 100)
+
+    def display_info(self):
+        """Prints the basic identity information of the hero."""
+        print(f"--- {self.name} ---")
+        print(f"Secret Identity: {self.alter_ego}")
+        print(f"Primary Powers: {', '.join(self.powers)}")
+        print(f"Status: {self.health} Health, Alignment: {self.alignment}")
+    
+    def battle(self, damage):
+        """A universal method to take damage."""
+        self.health -= damage
+        if self.health > 0:
+            print(f"BAM! {self.name} took {damage} damage. Health remaining: {self.health}")
+        else:
+            print(f"K.O.! {self.name} has been defeated.")
+
+
+# --- Inheritance Layer ---
+
+class TechHero(Hero):
+    """
+    The Child/Subclass. Inherits from Hero and specializes in technology.
+    This demonstrates inheritance.
+    """
+    
+    # TechHero specific class attribute
+    power_source = "Advanced Energy Core"
+
+    def __init__(self, name, alter_ego, powers, tech_suit_level, gadgets=None):
+        """
+        TechHero constructor. It calls the parent's constructor first, 
+        then initializes its own unique attributes.
+        """
+        # Call the parent class (Hero) constructor to initialize name, ego, powers, and health
+        super().__init__(name, alter_ego, powers)
+        
+        # Add TechHero's unique attributes
+        self.tech_suit_level = tech_suit_level # e.g., Mark 5, Prototype
+        self.gadgets = gadgets if gadgets is not None else []
+    
+    def activate_suit(self):
+        """A unique method specific to the TechHero class."""
+        if self.tech_suit_level == "Prototype":
+            print(f"Powering up {self.name}'s {self.tech_suit_level} Suit... Stability: 80%")
+        else:
+            print(f"Suit online. Operating at {self.tech_suit_level} efficiency.")
+
+    # Polymorphism example: Overriding the parent's method
+    def display_info(self):
+        """
+        Overrides the parent's display_info method to include tech-specific data.
+        """
+        # We can call the parent's version to reuse the common code
+        super().display_info()
+        print(f"Tech Suit Level: {self.tech_suit_level}")
+        print(f"Equipped Gadgets: {', '.join(self.gadgets)}")
+        print(f"Power Source: {self.power_source}")
+
+
+# --- Creating Objects (Instances) and Demonstration ---
+
+print("--- Creating the Primary Hero ---")
+# Instantiate a TechHero object (Child Class)
+iron_man = TechHero(
+    name="Iron Man", 
+    alter_ego="Tony Stark", 
+    powers=["Flight", "Super Strength", "Repulsor Blasts"],
+    tech_suit_level="Mark 50",
+    gadgets=["Missiles", "Uni-Beam"]
+)
+
+# Instantiate a standard Hero object (Parent Class)
+super_boy = Hero(
+    name="Super Boy",
+    alter_ego="Conner Kent",
+    powers=["Tactile Telekinesis", "Heat Vision"],
+    health=120
+)
+
+# Demonstrate methods from the Child Class
+iron_man.activate_suit() 
+print("\n--- Iron Man Info ---")
+iron_man.display_info() # Uses the OVERRIDDEN method
+
+# Demonstrate methods from the Parent Class (Inheritance)
+print("\n--- Super Boy Info ---")
+super_boy.display_info()
+
+# Demonstrate a universal method and object state change
+print("\n--- Battle Sequence ---")
+super_boy.battle(40) # Inherited method
+iron_man.battle(5)   # Inherited method
